@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task Tools - Productivity Suite</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="A suite of productivity tools for daily tasks including phone number formatting, address formatting for Bangladesh, and product info standardization.">
+    <meta name="keywords" content="productivity, tools, formatter, bangladesh address, phone format, product info">
+    <meta name="theme-color" content="#6366f1">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Daily Task Tools</span>
+                </div>
+                <nav>
+                    <ul id="navigation">
+                        <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a>
+                        </li>
+                        <li><a href="#" class="nav-link" data-page="phone"><i class="fas fa-phone"></i> Phone</a></li>
+                        <li><a href="#" class="nav-link" data-page="address"><i class="fas fa-map-marker-alt"></i>
+                                Address</a></li>
+                        <li><a href="#" class="nav-link" data-page="product"><i class="fas fa-box"></i> Product</a></li>
+                    </ul>
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Home Page -->
+            <div id="home-page" class="page-content active-page">
+                <div class="page-title">
+                    <h1>Boost Your Productivity</h1>
+                    <p>Simple, powerful tools to streamline your daily workflow.</p>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h2 class="tool-title">Phone Number Formatter</h2>
+                        </div>
+                        <p>Format phone numbers to a standard format. Instantly converts messy inputs like "+880
+                            1788-661169" to clean "01788661169".</p>
+                        <button class="btn" onclick="window.navigateToTool('phone')">
+                            Use Tool <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h2 class="tool-title">Address Formatter</h2>
+                        </div>
+                        <p>Intelligent address parsing for Bangladesh. Automatically extracts Thana/Upazila and District
+                            for courier consistency.</p>
+                        <button class="btn" onclick="window.navigateToTool('address')">
+                            Use Tool <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-icon">
+                                <i class="fas fa-boxes-stacked"></i>
+                            </div>
+                            <h2 class="tool-title">Product Info Formatter</h2>
+                        </div>
+                        <p>Standardize product listings by cleaning up spaces, removing noise, and formatting codes and
+                            sizes correctly.</p>
+                        <button class="btn" onclick="window.navigateToTool('product')">
+                            Use Tool <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phone Page -->
+            <div id="phone-page" class="page-content" style="display: none;">
+                <div class="page-title">
+                    <h1>Phone Formatter</h1>
+                    <p>Standardize contact numbers effortlessly</p>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card" style="grid-column: 1 / -1; max-width: 800px; margin: 0 auto;">
+                        <div class="tool-header">
+                            <div class="tool-icon">
+                                <i class="fas fa-phone-volume"></i>
+                            </div>
+                            <h2 class="tool-title">Input Number</h2>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone-input">Phone Number</label>
+                            <input type="text" id="phone-input" placeholder="+880 1788-661169 or any format">
+                            <div class="form-hint">Accepts any format with spaces, dashes, or country codes.</div>
+                        </div>
+                        <div class="form-actions">
+                            <button id="btn-format-phone" class="btn">
+                                Format Number <i class="fas fa-magic"></i>
+                            </button>
+                            <button class="btn btn-clear" data-target="phone-input">
+                                Clear <i class="fas fa-undo"></i>
+                            </button>
+                        </div>
+
+                        <div id="phone-result" class="result-container">
+                            <div class="result-label">Formatted Result</div>
+                            <div class="result-wrapper" style="display: flex; gap: 1rem; align-items: center;">
+                                <div id="phone-result-value" class="result-value" style="margin: 0; flex-grow: 1;">
+                                </div>
+                                <button class="btn copy-btn" data-target="phone-result-value">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Address Page -->
+            <div id="address-page" class="page-content" style="display: none;">
+                <div class="page-title">
+                    <h1>Address Formatter</h1>
+                    <p>Smart location extraction for Bangladesh addresses</p>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card" style="grid-column: 1 / -1; max-width: 900px; margin: 0 auto;">
+                        <div class="tool-header">
+                            <div class="tool-icon">
+                                <i class="fas fa-map-location-dot"></i>
+                            </div>
+                            <h2 class="tool-title">Address Details</h2>
+                        </div>
+                        <div class="form-group">
+                            <label for="address-input">Full Address</label>
+                            <textarea id="address-input"
+                                placeholder="e.g. House 14, Road 3, Sector 7, Uttara, Dhaka"></textarea>
+                            <div class="form-hint">Paste the raw address. The tool will identify Thana and District
+                                automatically.</div>
+                        </div>
+
+                        <div class="example-box">
+                            <div class="example-title">How it works:</div>
+                            <div class="example-item" style="opacity: 0.7;">Input: "West Arjatpara, Mohakhali, Dhaka"
+                            </div>
+                            <div class="example-item" style="font-weight: 600;">Output: "West Arjatpara, Mohakhali,
+                                Dhaka"</div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="btn-format-address" class="btn">
+                                Format Address <i class="fas fa-wand-magic-sparkles"></i>
+                            </button>
+                            <button class="btn btn-clear" data-target="address-input">
+                                Clear <i class="fas fa-undo"></i>
+                            </button>
+                        </div>
+
+                        <div id="address-result" class="result-container">
+                            <div class="result-label">Formatted Address</div>
+                            <div class="result-wrapper" style="display: flex; gap: 1rem; align-items: start;">
+                                <div id="address-result-value" class="result-value" style="margin: 0; flex-grow: 1;">
+                                </div>
+                                <button class="btn copy-btn" data-target="address-result-value">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+
+                            <div id="extraction-info" class="extraction-info" style="display: none;">
+                                <div class="info-title"><i class="fas fa-bullseye"></i> AI Extraction</div>
+                                <div id="extracted-thana" class="info-item"></div>
+                                <div id="extracted-district" class="info-item"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Page -->
+            <div id="product-page" class="page-content" style="display: none;">
+                <div class="page-title">
+                    <h1>Product Info Formatter</h1>
+                    <p>Clean and structure product data for inventory</p>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card" style="grid-column: 1 / -1; max-width: 900px; margin: 0 auto;">
+                        <div class="tool-header">
+                            <div class="tool-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <h2 class="tool-title">Product Data</h2>
+                        </div>
+
+                        <div class="instructions">
+                            <h3>Quick Guide</h3>
+                            <ul>
+                                <li>Paste your product list below.</li>
+                                <li>The tool removes extra lines, prices, and noise.</li>
+                                <li>Formats as: <strong>[Name] - [Size] - [Code];</strong></li>
+                            </ul>
+                        </div>
+
+                        <div class="product-example">
+                            <div class="product-example-title">Example Transformation</div>
+                            <div class="product-example-input">DEEN Jeans - 34
+                                101-0200-067</div>
+                            <div class="product-example-output">DEEN Jeans - 34 - 101-0200-067;</div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 2rem;">
+                            <label for="product-input">Raw Data</label>
+                            <textarea id="product-input" placeholder="Paste your product data here..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="btn-format-product" class="btn">
+                                Format Products <i class="fas fa-file-export"></i>
+                            </button>
+                            <button class="btn btn-clear" data-target="product-input">
+                                Clear <i class="fas fa-undo"></i>
+                            </button>
+                        </div>
+
+                        <div id="product-result" style="display: none; margin-top: 2rem;">
+                            <div class="form-group">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                    <label for="product-output" style="margin-bottom: 0;">Formatted Output</label>
+                                    <button class="btn copy-btn" data-target="product-output">
+                                        <i class="fas fa-copy"></i> Copy
+                                    </button>
+                                </div>
+                                <div id="product-output" class="output-box"
+                                    style="background: #f8fafc; padding: 1rem; border-radius: 0.5rem; font-family: monospace; border: 1px solid #e2e8f0;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span>Copied to clipboard!</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>
