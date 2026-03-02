@@ -208,6 +208,16 @@ main {
     padding: 3rem 0;
 }
 
+.page-content {
+    scroll-margin-top: 7rem;
+    margin-bottom: 3rem;
+}
+
+.page-content:not(:first-child) {
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+}
+
 .page-title {
     text-align: center;
     margin-bottom: 3rem;
@@ -231,6 +241,35 @@ main {
     max-width: 600px;
     margin: 0 auto;
     font-weight: 500;
+}
+
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin: -1.25rem 0 2.25rem;
+}
+
+.chip-btn {
+    border: 1px solid var(--glass-border);
+    background: var(--card-bg);
+    color: var(--text-main);
+    border-radius: 999px;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.chip-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-1px);
 }
 
 /* Tools Grid */
@@ -329,6 +368,20 @@ main {
     min-height: 3rem;
 }
 
+.tool-shell {
+    grid-column: 1 / -1;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.shell-md {
+    max-width: 800px;
+}
+
+.shell-lg {
+    max-width: 900px;
+}
+
 /* Forms */
 .form-group {
     margin-bottom: 1.5rem;
@@ -392,6 +445,10 @@ textarea {
     font-weight: 900;
 }
 
+.section-gap {
+    margin-top: 2rem;
+}
+
 /* Buttons */
 .btn {
     padding: 1rem 2rem;
@@ -448,6 +505,16 @@ textarea {
     box-shadow: var(--shadow-lg);
     display: none;
     /* Controlled by JS */
+}
+
+.result-wrapper {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.result-wrapper.top-align {
+    align-items: flex-start;
 }
 
 /* Fade In Animation */
@@ -510,6 +577,8 @@ textarea {
     border-radius: 0.75rem;
     color: var(--text-main);
     border: 1px solid var(--glass-border);
+    margin: 0;
+    flex-grow: 1;
 }
 
 [data-theme='dark'] .result-value {
@@ -541,6 +610,7 @@ textarea {
     /* Amber-ish */
     border-radius: var(--radius-md);
     border: 1px solid rgba(245, 158, 11, 0.2);
+    display: none;
 }
 
 .extraction-info .info-title {
@@ -586,6 +656,14 @@ textarea {
     font-family: monospace;
     font-size: 0.9rem;
     margin-bottom: 0.25rem;
+}
+
+.example-item.muted {
+    opacity: 0.7;
+}
+
+.example-item.strong {
+    font-weight: 600;
 }
 
 /* Instructions */
@@ -683,12 +761,37 @@ textarea {
 
 .output-box {
     color: var(--text-main);
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    font-family: monospace;
+    border: 1px solid #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 56px;
 }
 
 [data-theme='dark'] .output-box {
     background: rgba(15, 23, 42, 0.85) !important;
     border-color: rgba(148, 163, 184, 0.35) !important;
     color: var(--text-main);
+}
+
+.product-result {
+    display: none;
+    margin-top: 2rem;
+}
+
+.result-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    gap: 0.75rem;
+}
+
+.result-head label {
+    margin-bottom: 0;
 }
 
 /* Toast */
@@ -743,6 +846,28 @@ textarea {
     color: var(--error-color);
 }
 
+.back-to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--card-bg);
+    color: var(--text-main);
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    z-index: 900;
+    transition: var(--transition);
+}
+
+.back-to-top:hover {
+    transform: translateY(-2px);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .header-content {
@@ -762,5 +887,23 @@ textarea {
 
     .tools-grid {
         grid-template-columns: 1fr;
+    }
+
+    .result-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .result-head {
+        flex-direction: column;
+        align-items: stretch;
     }
 }

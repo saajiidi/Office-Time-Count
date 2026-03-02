@@ -60,6 +60,11 @@
                     <h1>Boost Your Productivity</h1>
                     <p>Simple, powerful tools to streamline your daily workflow.</p>
                 </div>
+                <div class="quick-actions" aria-label="Quick navigation">
+                    <button class="chip-btn" onclick="window.navigateToTool('phone')"><i class="fas fa-phone"></i> Phone Formatter</button>
+                    <button class="chip-btn" onclick="window.navigateToTool('address')"><i class="fas fa-map-marker-alt"></i> Address Formatter</button>
+                    <button class="chip-btn" onclick="window.navigateToTool('product')"><i class="fas fa-box"></i> Product Formatter</button>
+                </div>
 
                 <div class="tools-grid">
                     <div class="tool-card">
@@ -107,14 +112,14 @@
             </div>
 
             <!-- Phone Page -->
-            <div id="phone-page" class="page-content" style="display: none;">
+            <div id="phone-page" class="page-content">
                 <div class="page-title">
                     <h1>Phone Formatter</h1>
                     <p>Standardize contact numbers effortlessly</p>
                 </div>
 
                 <div class="tools-grid">
-                    <div class="tool-card" style="grid-column: 1 / -1; max-width: 800px; margin: 0 auto;">
+                    <div class="tool-card tool-shell shell-md">
                         <div class="tool-header">
                             <div class="tool-icon">
                                 <i class="fas fa-phone-volume"></i>
@@ -137,8 +142,8 @@
 
                         <div id="phone-result" class="result-container">
                             <div class="result-label">Formatted Result</div>
-                            <div class="result-wrapper" style="display: flex; gap: 1rem; align-items: center;">
-                                <div id="phone-result-value" class="result-value" style="margin: 0; flex-grow: 1;">
+                            <div class="result-wrapper">
+                                <div id="phone-result-value" class="result-value">
                                 </div>
                                 <button class="btn copy-btn" data-target="phone-result-value">
                                     <i class="fas fa-copy"></i>
@@ -150,14 +155,14 @@
             </div>
 
             <!-- Address Page -->
-            <div id="address-page" class="page-content" style="display: none;">
+            <div id="address-page" class="page-content">
                 <div class="page-title">
                     <h1>Address Formatter</h1>
                     <p>Smart location extraction for Bangladesh addresses</p>
                 </div>
 
                 <div class="tools-grid">
-                    <div class="tool-card" style="grid-column: 1 / -1; max-width: 900px; margin: 0 auto;">
+                    <div class="tool-card tool-shell shell-lg">
                         <div class="tool-header">
                             <div class="tool-icon">
                                 <i class="fas fa-map-location-dot"></i>
@@ -174,9 +179,9 @@
 
                         <div class="example-box">
                             <div class="example-title">How it works:</div>
-                            <div class="example-item" style="opacity: 0.7;">Input: "West Arjatpara, Mohakhali, Dhaka"
+                            <div class="example-item muted">Input: "West Arjatpara, Mohakhali, Dhaka"
                             </div>
-                            <div class="example-item" style="font-weight: 600;">Output: "West Arjatpara, Mohakhali,
+                            <div class="example-item strong">Output: "West Arjatpara, Mohakhali,
                                 Dhaka"</div>
                         </div>
 
@@ -191,15 +196,15 @@
 
                         <div id="address-result" class="result-container">
                             <div class="result-label">Formatted Address</div>
-                            <div class="result-wrapper" style="display: flex; gap: 1rem; align-items: start;">
-                                <div id="address-result-value" class="result-value" style="margin: 0; flex-grow: 1;">
+                            <div class="result-wrapper top-align">
+                                <div id="address-result-value" class="result-value">
                                 </div>
                                 <button class="btn copy-btn" data-target="address-result-value">
                                     <i class="fas fa-copy"></i>
                                 </button>
                             </div>
 
-                            <div id="extraction-info" class="extraction-info" style="display: none;">
+                            <div id="extraction-info" class="extraction-info">
                                 <div class="info-title"><i class="fas fa-bullseye"></i> AI Extraction</div>
                                 <div id="extracted-thana" class="info-item"></div>
                                 <div id="extracted-district" class="info-item"></div>
@@ -210,14 +215,14 @@
             </div>
 
             <!-- Product Page -->
-            <div id="product-page" class="page-content" style="display: none;">
+            <div id="product-page" class="page-content">
                 <div class="page-title">
                     <h1>Product Info Formatter</h1>
                     <p>Clean and structure product data for inventory</p>
                 </div>
 
                 <div class="tools-grid">
-                    <div class="tool-card" style="grid-column: 1 / -1; max-width: 900px; margin: 0 auto;">
+                    <div class="tool-card tool-shell shell-lg">
                         <div class="tool-header">
                             <div class="tool-icon">
                                 <i class="fas fa-tags"></i>
@@ -241,7 +246,7 @@
                             <div class="product-example-output">DEEN Jeans - 34 - 101-0200-067;</div>
                         </div>
 
-                        <div class="form-group" style="margin-top: 2rem;">
+                        <div class="form-group section-gap">
                             <label for="product-input">Raw Data</label>
                             <textarea id="product-input" placeholder="Paste your product data here..."></textarea>
                         </div>
@@ -255,17 +260,15 @@
                             </button>
                         </div>
 
-                        <div id="product-result" style="display: none; margin-top: 2rem;">
+                        <div id="product-result" class="product-result">
                             <div class="form-group">
-                                <div
-                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                                    <label for="product-output" style="margin-bottom: 0;">Formatted Output</label>
+                                <div class="result-head">
+                                    <label for="product-output">Formatted Output</label>
                                     <button class="btn copy-btn" data-target="product-output">
                                         <i class="fas fa-copy"></i> Copy
                                     </button>
                                 </div>
-                                <div id="product-output" class="output-box"
-                                    style="background: #f8fafc; padding: 1rem; border-radius: 0.5rem; font-family: monospace; border: 1px solid #e2e8f0;">
+                                <div id="product-output" class="output-box">
                                 </div>
                             </div>
                         </div>
@@ -279,6 +282,9 @@
         <i class="fas fa-check-circle"></i>
         <span>Copied to clipboard!</span>
     </div>
+    <button class="back-to-top" type="button" onclick="window.navigateToTool('home')" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
     <!-- Scripts -->
     <script src="js/data.js" defer></script>
